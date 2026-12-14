@@ -43,6 +43,16 @@ class CliTests(unittest.TestCase):
             self.assertEqual(code, 2)
             self.assertIn("error:", error.getvalue())
 
+    def test_empty_directory_reports_no_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = io.StringIO()
+
+            with redirect_stdout(output):
+                code = main([tmp, "--prefix", "trip-"])
+
+            self.assertEqual(code, 0)
+            self.assertIn("No files to rename.", output.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
